@@ -1,7 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-export default function CajaDivisor({item}) {
+type CajaDivisorProps = {
+  item:number
+}
+
+export default function CajaDivisor({item}:CajaDivisorProps) {
   return (
     <View style = {styles.contenedor}>
       <Text style = {styles.texto}>{item}</Text>

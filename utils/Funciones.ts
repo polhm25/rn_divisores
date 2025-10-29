@@ -1,4 +1,10 @@
-function toEnteroPositivo (cadenaTexto) {
+type ResultadoConversion = {
+    valor:number
+    exito:boolean
+}
+
+
+function toEnteroPositivo (cadenaTexto:string) {
     const expresionRegular = /^\d+$/
     const valor = parseInt(cadenaTexto)
     const exito = expresionRegular.test(cadenaTexto)
@@ -6,7 +12,7 @@ function toEnteroPositivo (cadenaTexto) {
     return{valor, exito}
 }
 
-function calcularDivisores(numero){
+function calcularDivisores(numero:number){
     const lista =[]
     for (let i =1; i<numero; i++){
         if (numero%i === 0){
