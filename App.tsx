@@ -1,4 +1,4 @@
-import { Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import React, { useState } from 'react'
 import { calcularDivisores, toEnteroPositivo } from './utils/Funciones'
 import CajaDivisor from './components/CajaDivisor'
@@ -6,13 +6,15 @@ import CajaDivisor from './components/CajaDivisor'
 export default function App() {
 
   const [texto,setTexto] = useState("")
-  const [listaDivisores, setListaDivisores] = useState("")
+  const [listaDivisores, setListaDivisores] = useState<Array<number>>([])
+  const [modalVisible, setModalVisible] = useState(false)
 
   function aceptarPulsado(){
     const {exito, valor} = toEnteroPositivo(texto)
     if (exito){
       const lista = calcularDivisores(valor)
       setListaDivisores(lista)
+      setModalVisible(true)
     }else{
       Alert.alert("Error, Debe introducirse un número positivo")
     }
@@ -33,15 +35,23 @@ export default function App() {
           onPress={aceptarPulsado}>
           <Text style = {styles.textoBoton}>Aceptar</Text>
         </Pressable>
-      </View>
 
-      <View style = {styles.contenedorSecundario}>
-        <FlatList
-          data = {listaDivisores}
-          renderItem = {CajaDivisor}
-          keyExtractor = {numero => numero.toString()}
-          numColumns = {4}
-        />
+        {
+          modalVisible && (
+            <Modal animationType = {'slide'} transparent = {false}>
+              <Pressable onPress={ () => setModalVisible(false)} style = {styles.zonaSuperiorModal}/>
+              <View style = {styles.zonaInferiorModal}>
+                <FlatList
+                  data = {listaDivisores}
+                  renderItem = {CajaDivisor}
+                  keyExtractor = {numero => numero.toString()}
+                  numColumns = {5}
+                />
+              </View>
+            </Modal>
+          )
+        }
+
       </View>
     </View>
   )
@@ -107,4 +117,19 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+  zonaInferiorModal: {
+    position:"absolute",
+    bottom: 0,
+    width: "100%",
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 16,
+    paddingBottom: 32,
+    alignItems: "center"
+  },
+  zonaSuperiorModal: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.1)"
+  }
 })
